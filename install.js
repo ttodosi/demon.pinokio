@@ -1,7 +1,16 @@
+const path = require("path")
+const cudaLib = path.resolve(__dirname, "..", "..", "bin", "miniconda", "lib")
+const env = process.platform === "linux" ? {
+  LD_LIBRARY_PATH: [cudaLib, process.env.LD_LIBRARY_PATH].filter(Boolean).join(":")
+} : {}
+
 module.exports = {
+  requires: {
+    bundle: "ai"
+  },
   run: [
-    // Edit this step to customize the git repository to use
     {
+      when: "{{!exists('app')}}",
       method: "shell.run",
       params: {
         message: [
@@ -9,31 +18,23 @@ module.exports = {
         ]
       }
     },
-    // Edit this step with your custom install commands
     {
       method: "shell.run",
       params: {
-        venv: "env",                // Edit this to customize the venv folder path
-        path: "app",                // Edit this to customize the path to start the shell from
+        venv: ".venv",
+        env,
+        path: "app",
         message: [
-          "uv pip install gradio devicetorch",
-          "uv pip install -r requirements.txt"
+          "uv sync",
+          "uv run demon-setup"
         ]
       }
     },
-    // Delete this step if your project does not use torch
     {
-      method: "script.start",
+      method: "input",
       params: {
-        uri: "torch.js",
-        params: {
-          venv: "env",                // Edit this to customize the venv folder path
-          path: "app",                // Edit this to customize the path to start the shell from
-          // flashattention: true   // uncomment this line if your project requires flashattention
-          // xformers: true   // uncomment this line if your project requires xformers
-          // triton: true   // uncomment this line if your project requires triton
-          // sageattention: true   // uncomment this line if your project requires sageattention
-        }
+        title: "Installation completed",
+        description: "Click Start in the left menu to launch DEMON."
       }
     },
   ]
