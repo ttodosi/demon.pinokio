@@ -4,7 +4,8 @@ module.exports = {
   description: "[NVIDIA ONLY] StreamDiffusion for audio. Realtime music generation and transformation powered by ACE-Step v1.5.",
   icon: "icon.png",
   menu: async (kernel, info) => {
-    let installed = info.exists("app/.venv")
+    let appReady = info.exists("app/pyproject.toml") && info.exists("app/demos/realtime_motion_graph_web/run.py")
+    let installed = appReady && info.exists("app/.venv")
     let running = {
       install: info.running("install.js"),
       start: info.running("start.js"),
@@ -130,7 +131,7 @@ module.exports = {
         }]
       }
     } else {
-      return [{
+      const menu = [{
         default: true,
         icon: "fa-solid fa-plug",
         text: "Install",
@@ -140,6 +141,14 @@ module.exports = {
         text: "Open Logs Folder",
         href: "open_logs.js",
       }]
+      if (info.exists("app")) {
+        menu.push({
+          icon: "fa-solid fa-folder-open",
+          text: "Open App Folder",
+          href: "open_app.js",
+        })
+      }
+      return menu
     }
   }
 }

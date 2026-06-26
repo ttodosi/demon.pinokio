@@ -19,6 +19,16 @@ module.exports = {
       }
     },
     {
+      when: "{{exists('app/.git') && !exists('app/pyproject.toml')}}",
+      method: "shell.run",
+      params: {
+        message: [
+          "git -C app fetch --depth 1 origin main",
+          "git -C app checkout -B main origin/main"
+        ]
+      }
+    },
+    {
       method: "shell.run",
       params: {
         venv: ".venv",
