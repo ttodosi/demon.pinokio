@@ -13,11 +13,10 @@ module.exports = async (kernel) => {
       {
         method: "shell.run",
         params: {
-          venv: ".venv",
+          venv: "app/.venv",
           env,
-          path: "app",
           message: [
-            `uv run python -u -m demos.realtime_motion_graph_web.run --host 127.0.0.1 --web-port ${webPort}`,
+            `uv --directory app run python -u -m demos.realtime_motion_graph_web.run --host 127.0.0.1 --web-port ${webPort}`,
           ],
           on: [{
             event: "/>>> Open (http:\\/\\/[0-9.:]+)/",

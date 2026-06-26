@@ -4,6 +4,10 @@ A Pinokio launcher for https://github.com/daydreamlive/DEMON.
 
 DEMON is a GPU-accelerated streaming diffusion engine for realtime music generation and transformation, built on ACE-Step v1.5.
 
+## Platform Note
+
+This Pinokio launcher is currently set up for Linux use. The scripts add Linux CUDA runtime library paths for TensorRT/Polygraphy and have been tested against Pinokio's Linux environment.
+
 ## Usage
 
 1. Click **Install**. This clones DEMON into `app/`, runs `uv sync`, downloads the required ACE-Step v1.5 assets, and builds the minimal TensorRT engine set with `uv run demon-setup`.

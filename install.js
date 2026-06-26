@@ -31,12 +31,11 @@ module.exports = {
     {
       method: "shell.run",
       params: {
-        venv: ".venv",
+        venv: "app/.venv",
         env,
-        path: "app",
         message: [
-          "uv sync",
-          "uv run demon-setup"
+          "uv --directory app sync",
+          "uv --directory app run demon-setup"
         ]
       }
     },
